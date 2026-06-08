@@ -1,0 +1,73 @@
+[project]
+name = "notaflow"
+version = "0.1.0"
+description = "Pipeline RPA + IA local para automacao do ciclo de lancamento de faturas (demo publico)"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Allan Zeni" }]
+license = { text = "MIT" }
+dependencies = [
+    # transversal
+    "rich>=13.7",
+    "requests>=2.31",
+    # OCR
+    "pytesseract>=0.3.10",
+    "pdf2image>=1.17",
+    "pillow>=10.3",
+    # bot web
+    "selenium>=4.20",
+    "webdriver-manager>=4.0",
+    "beautifulsoup4>=4.12",
+    # API
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "python-multipart>=0.0.9",
+    # portal-alvo (demo)
+    "flask>=3.0",
+    # painel (API Flet 1.x: page.services, ft.Button, FilePicker assincrono)
+    "flet>=0.85",
+    # bots desktop/COM - Windows only (CI roda em ubuntu sem esses)
+    "pyautogui>=0.9.54; sys_platform == 'win32'",
+    "pygetwindow>=0.0.9; sys_platform == 'win32'",
+    "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.scripts]
+notaflow = "notaflow.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.2", "ruff>=0.5", "bandit[toml]>=1.7", "pip-audit>=2.7"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["notaflow"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# FastAPI usa Depends()/File()/Form()/Query() como default de argumento por design
+"notaflow/api/*.py" = ["B008"]
+
+[tool.pytest.ini_options]
+markers = [
+    "gui: testes que exigem display/automacao de UI (rodam local, fora do CI)",
+]
+addopts = "-m 'not gui'"
+testpaths = ["tests"]
+
+[tool.bandit]
+# B404/B603/B607: CLI/doctor/demo lancam comandos FIXOS (nunca entrada do usuario) - subprocess por design.
+# B311: random nao-cripto e por design (jitter de backoff no retry e delay do modo caos da demo).
+# B310: urlretrieve baixa de URL fixa do tessdata (github oficial) no setup, nao entrada do usuario.
+# B110: try/except/pass e best-effort proposital (broadcast de env do Windows pode falhar sem dano).
+skips = ["B404", "B603", "B607", "B311", "B310", "B110"]
+exclude_dirs = ["tests", ".venv"]

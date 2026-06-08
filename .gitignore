@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# ambiente
+.venv/
+venv/
+
+# runtime do NotaFlow
+notaflow.db
+notaflow.db-wal
+notaflow.db-shm
+logs/
+*.log
+.coverage
+# artefatos gerados em runtime (samples do demo, downloads do portal, uploads da API)
+samples/
+downloads/
+uploads/
+
+# saidas dos lancadores (geradas em runtime)
+ERP-Lancamentos.xlsx
+lancamentos_desktop.csv
+
+# SO / IDE
+.DS_Store
+.vscode/
+.idea/

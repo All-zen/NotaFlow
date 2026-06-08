@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run bandit -c pyproject.toml -r notaflow
+      - run: uv run pytest -m "not gui"
+      # consultivo: lista CVEs das dependencias sem derrubar o build por vuln transitoria sem fix
+      - run: uv run pip-audit
+        continue-on-error: true
