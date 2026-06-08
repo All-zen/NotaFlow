@@ -1,5 +1,7 @@
 # NotaFlow
 
+[![CI](https://github.com/All-zen/NotaFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/All-zen/NotaFlow/actions/workflows/ci.yml)
+
 Pipeline de automação que fecha o ciclo de lançamento de faturas de fornecedor: baixa o PDF de um
 portal, lê com OCR, confere os campos, decide (regras + IA local) e lança no ERP - Excel via COM,
 um app desktop via PyAutoGUI ou um adaptador SAP. Fila com estado, retry e auditoria; API e painel
