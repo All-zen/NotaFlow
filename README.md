@@ -55,7 +55,7 @@ winget install Google.Chrome               # Chrome (Selenium)
 instala o que faltar e abre a demo. Há também `iniciar.bat` (uso real: API + worker + painel) e
 `verificar.bat` (só o diagnóstico).
 
-## Cada requisito da vaga, e onde ele está no código
+## Cada requisito, e onde ele está no código
 
 | Requisito | Onde |
 |---|---|
