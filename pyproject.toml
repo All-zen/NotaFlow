@@ -37,7 +37,7 @@ dependencies = [
 notaflow = "notaflow.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8.2", "ruff>=0.5", "bandit[toml]>=1.7", "pip-audit>=2.7"]
+dev = ["pytest>=8.2", "ruff>=0.5", "bandit[toml]>=1.9.4", "pip-audit>=2.7"]
 
 [build-system]
 requires = ["hatchling"]
