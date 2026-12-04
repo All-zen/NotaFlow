@@ -624,7 +624,7 @@ requires-dist = [
     { name = "requests", specifier = ">=2.31" },
     { name = "rich", specifier = ">=13.7" },
     { name = "selenium", specifier = ">=4.20" },
-    { name = "uvicorn", extras = ["standard"], specifier = ">=0.30" },
+    { name = "uvicorn", extras = ["standard"], specifier = ">=0.49.0" },
     { name = "webdriver-manager", specifier = ">=4.0" },
 ]
 
